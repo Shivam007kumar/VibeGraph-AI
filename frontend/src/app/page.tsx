@@ -148,14 +148,17 @@ export default function Home() {
 
               {/* Content */}
               <div className="relative z-10 max-w-5xl">
-                <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="font-oswald text-[#D4AF37] tracking-[0.25em] text-base md:text-xl uppercase mb-6"
-              >
-                VibeGraph AI&nbsp;&nbsp;//&nbsp;&nbsp;Acoustic Logic Node
-              </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="flex items-center gap-5 mb-8"
+                >
+                  <img src="/sound-waves.png" alt="Sound Waves" className="h-8 md:h-10 w-auto opacity-90" />
+                  <p className="font-oswald text-[#D4AF37] tracking-[0.25em] text-base md:text-xl uppercase">
+                    VibeGraph AI&nbsp;&nbsp;//&nbsp;&nbsp;Acoustic Logic Node
+                  </p>
+                </motion.div>
 
                 {/* Staggered headline words */}
                 <motion.h1
@@ -235,8 +238,8 @@ export default function Home() {
                   variants={chatSlideDown}
                   className="flex items-center justify-between border-b border-zinc-800 pb-6 mb-8 shrink-0"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <div className="flex items-center gap-4">
+                    <img src="/sound-waves.png" alt="Sound Waves" className="h-6 md:h-7 w-auto opacity-90" />
                     <h2 className="font-oswald text-[#D4AF37] tracking-[0.12em] uppercase" style={{ fontSize: "clamp(1.1rem, 1.5vw, 1.5rem)" }}>
                       Acoustic Librarian
                     </h2>

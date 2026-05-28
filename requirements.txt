@@ -1,0 +1,9 @@
+httpx
+librosa
+numpy
+scikit-learn
+
+fastapi
+uvicorn
+neo4j
+python-dotenv

@@ -1,0 +1,23 @@
+# Environments
+venv/
+.env
+
+# Data (Crucial: Prevents 22GB FMA dataset from being committed)
+data/
+*.parquet
+
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Files
+.DS_Store
+Thumbs.db

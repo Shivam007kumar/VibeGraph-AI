@@ -1,0 +1,40 @@
+{
+  "pca_variance_explained": 0.9985071420669556,
+  "optimal_k": 5,
+  "kmeans_silhouette": 0.39880338311195374,
+  "kmeans_davies_bouldin": 0.9112081388662057,
+  "dbscan_clusters": 1,
+  "dbscan_noise_ratio": 0.0,
+  "cluster_genre_summary": [
+    {
+      "cluster": 0,
+      "size": 13227,
+      "dominant_genre": "Electronic",
+      "genre_purity": 0.1653
+    },
+    {
+      "cluster": 1,
+      "size": 3172,
+      "dominant_genre": "Electronic",
+      "genre_purity": 0.1211
+    },
+    {
+      "cluster": 2,
+      "size": 339,
+      "dominant_genre": "Soundtrack",
+      "genre_purity": 0.1947
+    },
+    {
+      "cluster": 3,
+      "size": 7022,
+      "dominant_genre": "Electronic",
+      "genre_purity": 0.1618
+    },
+    {
+      "cluster": 4,
+      "size": 1225,
+      "dominant_genre": "Soundtrack",
+      "genre_purity": 0.1657
+    }
+  ]
+}

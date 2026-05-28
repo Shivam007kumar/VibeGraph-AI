@@ -198,6 +198,8 @@ Defferrard, M., Benzi, K., Vandergheynst, P., & Bresson, X.
 | Audio License | Creative Commons (various) |
 | Metadata License | CC BY 4.0 |
 
+> 💾 **Download the Vector Dataset:** We have open-sourced the pre-computed 33D acoustic vectors to save the community hundreds of hours of DSP compute time. Available now on [Kaggle](https://www.kaggle.com/datasets/shivamkumar83/fma-medium-33d-acoustic-audio-embeddings).
+
 The metadata folder contains `raw_tracks.csv` which cross-references each numeric MP3 file ID to its artist name, title, and genre classification. The pipeline joins on the 6-digit zero-padded track ID (e.g., `000002.mp3` → Track ID `000002`).
 
 ---

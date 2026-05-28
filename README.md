@@ -17,6 +17,10 @@
 ![Dataset](https://img.shields.io/badge/FMA-25k%20Tracks-4CAF50?style=for-the-badge)
 ![License](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey?style=for-the-badge)
 
+<br/>
+
+[![Live Deployment](https://img.shields.io/badge/Live_Deployment-vibe--graph--ai.vercel.app-D4AF37?style=for-the-badge&logo=vercel&logoColor=black)](https://vibe-graph-ai.vercel.app/)
+
 </div>
 
 ---
@@ -282,6 +286,37 @@ httpx
 The source code in this repository is released under the **MIT License**.
 
 All acoustic vectors and derived metadata originate from the FMA Medium Dataset and are shared under **Creative Commons CC BY 4.0**, with attribution to Defferrard et al. (2017). The raw audio files are not included or redistributed.
+
+---
+
+## Model Context Protocol (MCP) Integration
+
+The VibeGraph AI Agent can be used as an **MCP Server**, allowing you to integrate the acoustic graph directly into Cursor or Claude Desktop. 
+
+If you have your Agent's MCP connection URL, you can configure it using the well-formatted JSON block below. 
+
+### For Cursor (`.cursor/mcp.json`) or Claude Desktop (`claude_desktop_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "VibeGraphAI": {
+      "command": "node",
+      "args": [
+        "path/to/mcp-proxy",
+        "--url",
+        "https://<YOUR_NEO4J_AURA_AGENT_MCP_LINK>"
+      ],
+      "env": {
+        "NEO4J_AGENT_CLIENT_ID": "your-client-id",
+        "NEO4J_AGENT_CLIENT_SECRET": "your-client-secret"
+      }
+    }
+  }
+}
+```
+
+*(Note: Replace the URL and credentials with your specific Aura Agent MCP details. If your client supports native SSE URLs, you can supply the URL directly instead of using a proxy command).*
 
 ---
 

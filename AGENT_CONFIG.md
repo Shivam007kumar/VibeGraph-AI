@@ -38,7 +38,7 @@ VibeGraph AI utilizes **three strategically registered tools** to combine semant
 ### Tool 1: Natural Language to Cypher Tool (Text2Cypher)
 
 * **Type:** `Text2Cypher`
-* **Description:** `Allows the agent to dynamically inspect the music graph topology, map plain text track or artist names to internal IDs, and handle complex multi-step filtering queries.`
+* **Description:** `Allows the agent to dynamically inspect the music graph topology, map plain text track or artist names to internal IDs, and handle complex multi-step filtering queries. Crucially, the agent can traverse [:SOUNDS_LIKE] edges directly between tracks to instantly recommend acoustically identical music without needing a separate vector search.`
 
 ---
 

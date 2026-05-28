@@ -116,6 +116,7 @@ Below is an actual visual representation of the VibeGraph database in Neo4j, sho
 |---|---|---|
 | `PERFORMED_BY` | `(Track)→(Artist)` | Authorship provenance |
 | `IN_GENRE` | `(Track)→(Genre)` | Genre classification |
+| `SOUNDS_LIKE` | `(Track)→(Track)` | Nearest neighbor acoustic similarity (Top 5 per track) |
 
 ### Graph Scale
 

@@ -20,6 +20,7 @@
 <br/>
 
 [![Live Deployment](https://img.shields.io/badge/Live_Deployment-vibe--graph--ai.vercel.app-D4AF37?style=for-the-badge&logo=vercel&logoColor=black)](https://vibe-graph-ai.vercel.app/)
+[![Judge Walkthrough](https://img.shields.io/badge/Judge_Walkthrough-DEMO.md-ff69b4?style=for-the-badge&logo=markdown&logoColor=white)](./DEMO.md)
 
 </div>
 

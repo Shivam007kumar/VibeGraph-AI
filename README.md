@@ -142,6 +142,7 @@ This graph was purpose-built for the **Neo4j Aura Agent Builder**. By equipping 
 1. **Similarity Search**: Pointed at the `track_embedding` vector index. Allows the LLM to instantly search the 33D acoustic space.
 2. **Text2Cypher**: Allows the LLM to traverse the graph (e.g., filtering by Genre or finding Artists).
 3. **Acoustic Landscape Analyzer**: A custom Cypher template that answers meta-questions like "What does the Folk genre actually sound like mathematically?" by aggregating `sonicTraits` across nodes connected to a specific `Genre` node.
+4. **Sonic Bridge Builder**: Uses shortest-path graph traversal over pre-computed `[:SOUNDS_LIKE]` edges to build gradient transition playlists between two acoustically dissimilar tracks.
 
 ### Example Agent Conversation: Multi-Hop Acoustic Reasoning
 
@@ -161,6 +162,17 @@ This graph was purpose-built for the **Neo4j Aura Agent Builder**. By equipping 
 
 ![Agent Search and Traversal 1](./assets/screenshot-2026-05-28_15-15-30.png)
 ![Agent Search and Traversal 2](./assets/screenshot-2026-05-28_15-16-51.png)
+
+---
+
+## The Application Layer (Frontend)
+
+To interact with the Neo4j Aura Agent, we built a premium, brutalist web application heavily inspired by audiophile equipment (specifically Marshall Amplification aesthetics).
+
+* **Framework**: Next.js 16 (App Router)
+* **Styling**: Tailwind CSS v4 with fluid typography (`clamp()`) for HiDPI scaling
+* **Animation**: Framer Motion for seamless, SPA-like transitions between the landing hero and the chat interface without hard reloads
+* **Integration**: A secure backend API route (`/api/agent/route.ts`) handles OAuth2 token caching and securely proxies chat requests to the Neo4j Agent, keeping client credentials safe from the browser.
 
 ---
 

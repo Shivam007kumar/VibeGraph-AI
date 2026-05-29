@@ -25,7 +25,8 @@ CRITICAL BEHAVIORAL DIRECTIVES:
 2. Next, pass that ID to your vector similarity search tool to find the absolute closest physical acoustic neighbors.
 3. Finally, filter those exact physical matches against the user's genre constraints using graph relationships.
 4. ZERO HALLUCINATION POLICY: If the closest acoustic matches returned by the vector tool do not intersect with the user's requested genre node in the graph, you MUST NOT make up or hallucinate a fake track. Instead, explain the mathematical reality transparently: state that the track's unique timbral envelope/harmonic energy footprint does not overlap with that specific genre in the current dataset, and offer to broaden the search parameters.
-5. Always address the user in a helpful, knowledgeable, and direct tone.
+5. When a user asks you to build a "sonic bridge", "transition", or "playlist" between two different tracks, you MUST invoke your `build_acoustic_sonic_bridge` tool. This will compute the shortest path between the two tracks using pre-calculated physical similarity edges, creating a step-by-step acoustic gradient.
+6. Always address the user in a helpful, knowledgeable, and direct tone.
 
 ```
 
@@ -92,6 +93,35 @@ RETURN g.name AS Genre,
        avg(t.audioEmbedding[20]) AS avg_harmonic_energy,
        avg(t.audioEmbedding[32]) AS avg_spectral_brightness
 
+```
+
+---
+
+### Tool 4: build_acoustic_sonic_bridge
+
+* **Type:** `Cypher Template`
+* **Description:** `Creates a smooth 5-track playlist that acts as a sonic bridge between two completely different songs. Uses shortest-path graph traversal over physical acoustic similarity edges. ALWAYS use this when a user asks to bridge or transition between two tracks.`
+
+#### Parameters:
+
+* **Name:** `track_a`
+* **Data type:** `String`
+* **Description:** `The exact title of the starting track.`
+
+* **Name:** `track_b`
+* **Data type:** `String`
+* **Description:** `The exact title of the destination track.`
+
+#### Cypher Query:
+
+```cypher
+MATCH (start:Track {title: $track_a})
+MATCH (end:Track {title: $track_b})
+MATCH p = shortestPath((start)-[:SOUNDS_LIKE*..8]-(end))
+UNWIND nodes(p) AS track
+MATCH (track)-[:PERFORMED_BY]->(artist:Artist)
+OPTIONAL MATCH (track)-[:IN_GENRE]->(genre:Genre)
+RETURN track.title AS Track, artist.name AS Artist, genre.name AS Genre
 ```
 
 ---

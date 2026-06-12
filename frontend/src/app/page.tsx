@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Volume2, Loader2 } from "lucide-react";
+import Link from "next/link";
 
 /* ─── Types ─────────────────────────────────────────────────────────────── */
 type Message = {
@@ -63,6 +64,11 @@ export default function Home() {
   /* Generate session ID only on client to avoid hydration mismatch */
   useEffect(() => {
     sessionIdRef.current = Math.random().toString(36).slice(2, 9);
+    
+    // Auto-open chat if returning from docs
+    if (typeof window !== "undefined" && window.location.search.includes("chat=true")) {
+      setIsChatActive(true);
+    }
   }, []);
 
   /* Auto-scroll */
@@ -244,13 +250,22 @@ export default function Home() {
                       Acoustic Librarian
                     </h2>
                   </div>
-                  <button
-                    onClick={() => setIsChatActive(false)}
-                    className="font-oswald text-zinc-600 hover:text-white uppercase tracking-widest transition-colors"
-                    style={{ fontSize: "clamp(0.75rem, 0.9vw, 1rem)" }}
-                  >
-                    [ END SESSION ]
-                  </button>
+                  <div className="flex items-center gap-6">
+                    <Link
+                      href="/docs"
+                      className="font-oswald text-zinc-600 hover:text-[#D4AF37] uppercase tracking-widest transition-colors"
+                      style={{ fontSize: "clamp(0.75rem, 0.9vw, 1rem)" }}
+                    >
+                      [ HELP & DOCS ]
+                    </Link>
+                    <button
+                      onClick={() => setIsChatActive(false)}
+                      className="font-oswald text-zinc-600 hover:text-white uppercase tracking-widest transition-colors"
+                      style={{ fontSize: "clamp(0.75rem, 0.9vw, 1rem)" }}
+                    >
+                      [ END SESSION ]
+                    </button>
+                  </div>
                 </motion.header>
 
                 {/* ── Messages ── */}
